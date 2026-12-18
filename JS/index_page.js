@@ -9,16 +9,22 @@ var switcher = document.getElementById("switcher");
 hover_sound1.volume = 0.5;
 background_music.volume = 0.5;
 
-window.addEventListener("load", loading());
+window.addEventListener("load", loading);
 
-async function loading() {
+function loading() {
   switcher.src = "Home.html";
-  await new Promise((resolve) => setTimeout(resolve, 500));
-  loader.classList.add("finished");
-
-  await new Promise((resolve) => setTimeout(resolve, 300));
-  loading_page.classList.add("finished");
+  setTimeout(hideLoader, 500);
 }
+
+function hideLoader() {
+  loader.className = loader.className + " finished";
+  setTimeout(hideLoadingPage, 300);
+}
+
+function hideLoadingPage() {
+  loading_page.className = loading_page.className + " finished";
+}
+
 function audio() {
   background_music.play();
   main_page();
