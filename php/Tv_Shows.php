@@ -13,11 +13,11 @@
 
 <body>
     <header>
-        <h1 id="heading">Colllection</h1>
+        <h1 id="heading">TV Show Collection</h1>
         <p id="who">No shelf open yet.</p>
     </header>
     <?php
-    require 'php/connection.php';
+    require 'connection.php';
     ?>
 
     <p id="msg" role="status">
@@ -62,8 +62,24 @@
     $user_row = mysqli_fetch_array($user_result);
     $user_id = (int)$user_row["id"];
 
+    if (isset($_POST["title"])) {
+        $title = trim($_POST["title"]);
+        $category = "Tv_Shows";
+        $status = isset($_POST["status"]) ? trim($_POST["status"]) : "";
+        $rating = isset($_POST["rating"]) ? (int)$_POST["rating"] : 0;
+        $cover = isset($_POST["cover"]) ? trim($_POST["cover"]) : "";
+
+        if ($title <> "" && $username <> "") {
+            $insert_sql = "INSERT INTO collection (user_id, title, category, status, rating, cover) VALUES (" . $user_id . ", '" . $title . "', '" . $category . "', '" . $status . "', " . $rating . ", '" . $cover . "')";
+            $insert_res = mysqli_query($conn, $insert_sql);
+            if (!$insert_res) {
+                echo "Insert error: " . mysqli_error($conn);
+            }
+        }
+    }
+
     echo "<main id='grid'>";
-    $items_sql = "SELECT * FROM collection WHERE user_id = $user_id AND category = 'Games' ORDER BY category, id DESC";
+    $items_sql = "SELECT * FROM collection WHERE user_id = $user_id AND category = 'Tv_Shows' ORDER BY category, id DESC";
     $items_result = mysqli_query($conn, $items_sql);
     if (mysqli_num_rows($items_result) > 0) {
         while ($item = mysqli_fetch_array($items_result)) {
@@ -79,25 +95,6 @@
     }
 
     ?>
-
-    <?php
-    if (isset($_POST["title"])) {
-        $title = trim($_POST["title"]);
-        $category = "Games";
-        $status = isset($_POST["status"]) ? trim($_POST["status"]) : "";
-        $rating = isset($_POST["rating"]) ? (int)$_POST["rating"] : 0;
-        $cover = isset($_POST["cover"]) ? trim($_POST["cover"]) : "";
-
-        if ($title <> "" && $username <> "") {
-            $insert_sql = "INSERT INTO collection (user_id, title, category, status, rating, cover) VALUES (" . $user_id . ", '" . $title . "', '" . $category . "', '" . $status . "', " . $rating . ", '" . $cover . "')";
-            $insert_res = mysqli_query($conn, $insert_sql);
-            if (!$insert_res) {
-                echo "Insert error: " . mysqli_error($conn);
-            }
-        }
-    }
-    ?>
-
     <script src="JS/collection.js"></script>
 </body>
 

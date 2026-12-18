@@ -13,11 +13,11 @@
 
 <body>
   <header>
-    <h1 id="heading">Colllection</h1>
+    <h1 id="heading">Movie Collection</h1>
     <p id="who">No shelf open yet.</p>
   </header>
   <?php
-  require 'php/connection.php';
+  require 'connection.php';
   ?>
 
   <p id="msg" role="status">
@@ -63,7 +63,7 @@
   $user_id = (int)$user_row["id"];
 
   echo "<main id='grid'>";
-  $items_sql = "SELECT * FROM collection WHERE user_id = $user_id AND category = 'Games' ORDER BY category, id DESC";
+  $items_sql = "SELECT * FROM collection WHERE user_id = $user_id AND category = 'Movies' ORDER BY category, id DESC";
   $items_result = mysqli_query($conn, $items_sql);
   if (mysqli_num_rows($items_result) > 0) {
     while ($item = mysqli_fetch_array($items_result)) {
@@ -83,7 +83,7 @@
   <?php
   if (isset($_POST["title"])) {
     $title = trim($_POST["title"]);
-    $category = "Games";
+    $category = "Movies";
     $status = isset($_POST["status"]) ? trim($_POST["status"]) : "";
     $rating = isset($_POST["rating"]) ? (int)$_POST["rating"] : 0;
     $cover = isset($_POST["cover"]) ? trim($_POST["cover"]) : "";
