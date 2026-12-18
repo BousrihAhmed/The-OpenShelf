@@ -86,38 +86,52 @@
       <nav>
         <ul>
           <li>
-            <div
+            <a
+              href="Home.html"
               class="Title"
-              style="font-weight: bold"
+              onclick="showCollection()"
+              target="switcher"
               onmouseover="hover_sound_2()"
             >
-              <a href="Home.html" target="switcher">Collection</a>
-            </div>
+              Collection
+            </a>
           </li>
         </ul>
 
         <ul>
           <li onmouseover="hover_sound_2()">
-            <a href="Games.html" target="switcher">Games</a>
+            <a href="Games.html" onclick="showGames()" target="switcher"
+              >Games</a
+            >
           </li>
           <li onmouseover="hover_sound_2()">
-            <a href="Movies.html">Movies</a>
+            <a href="#" target="switcher">Movies</a>
           </li>
           <li onmouseover="hover_sound_2()">
-            <a href="Tv_Shows.html">Tv Shows</a>
+            <a href="#" target="switcher">Tv Shows</a>
           </li>
           <li onmouseover="hover_sound_2()">
-            <a href="Comic_Books.html">Comic Books</a>
+            <a href="#" target="switcher">Comic Books</a>
           </li>
         </ul>
       </nav>
-      <section class="swicher_box">
+
+      <section class="swicher_box" id="switcher_box">
         <iframe
           src="Home.html"
           frameborder="1"
           name="switcher"
           id="switcher"
         ></iframe>
+
+        <div class="username-panel" id="username_panel">
+          <h2>YOUR COLLECTION</h2>
+          <p>Enter your username to access your games.</p>
+
+          <input type="text" id="username" placeholder="Enter username..." />
+
+          <button onclick="loadGamesPage()">Search</button>
+        </div>
       </section>
       <footer color="white">Bousrih Ahmed - Rayen El ayfeya</footer>
     </div>

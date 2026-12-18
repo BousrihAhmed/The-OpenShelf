@@ -40,3 +40,27 @@ function hover_sound_2() {
   hover_sound2.currentTime = 0;
   hover_sound2.play();
 }
+
+function showGames(event) {
+  const box = document.getElementById("switcher_box");
+  const iframe = document.getElementById("switcher");
+
+  box.classList.add("side-mode");
+}
+
+function showCollection(event) {
+  const box = document.getElementById("switcher_box");
+  const iframe = document.getElementById("switcher");
+
+  box.classList.remove("side-mode");
+}
+
+function loadGamesPage() {
+  const iframe = document.getElementById("switcher");
+
+  if (typeof iframe.contentWindow.loadGames === "function") {
+    iframe.contentWindow.loadGames();
+  } else {
+    alert("The Games page is not ready yet.");
+  }
+}

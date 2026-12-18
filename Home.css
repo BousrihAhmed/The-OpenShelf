@@ -1,0 +1,11 @@
+div {
+  display: flex;
+  height: 95vh;
+  width: 95vw;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+h1 {
+  font-size: 100px;
+}

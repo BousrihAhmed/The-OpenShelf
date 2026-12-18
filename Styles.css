@@ -52,6 +52,7 @@ html {
   padding: 3% 20%;
   margin-top: 5%;
   box-shadow: 0px 0px 5px 1px black;
+  z-index: 300;
 }
 
 .choose button {
@@ -68,6 +69,7 @@ html {
   width: 100%;
   position: fixed;
   /*animation: gradient 10s ease infinite;*/
+  z-index: 200;
   transition:
     opacity 1s ease-in-out,
     transform 2s;
@@ -215,6 +217,12 @@ html {
   height: 100dvh;
   width: 100%;
   overflow: hidden;
+}
+
+.Main nav .Title {
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 .Main nav {
@@ -366,7 +374,7 @@ section {
   box-sizing: border-box;
 
   padding: 10px 0;
-  z-index: -100;
+  z-index: 0;
 }
 
 #switcher {
@@ -388,4 +396,97 @@ footer {
   padding: 12px 16px;
 
   flex-shrink: 0;
+}
+
+.swicher_box {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 85vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+#switcher {
+  width: 62vw;
+  height: 100%;
+  border: 1px solid #222;
+  transition: transform 0.8s ease;
+}
+
+/* USERNAME PANEL */
+
+.username-panel {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+
+  transform: translate(40px, -50%);
+  opacity: 0;
+  visibility: hidden;
+
+  width: 21vw;
+  padding: 25px;
+
+  background: rgb(41, 41, 41);
+  border: 1px solid #444;
+  border-radius: 8px;
+
+  transition:
+    transform 0.8s ease,
+    opacity 0.5s ease,
+    visibility 0.8s;
+}
+
+.username-panel h2 {
+  color: #fc0202;
+  margin-bottom: 15px;
+}
+
+.username-panel p {
+  color: #aaa;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.username-panel input {
+  width: 90%;
+  padding: 12px;
+  background: #222;
+  border: 1px solid #555;
+  border-radius: 5px;
+  color: white;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+.username-panel input:focus {
+  border-color: #ff813d;
+}
+
+.username-panel button {
+  width: 100%;
+  padding: 10px;
+  background: #f70c0c;
+  color: black;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.username-panel button:hover {
+  background: #ff9a62;
+}
+
+.swicher_box.side-mode #switcher {
+  transform: translateX(-12vw);
+}
+
+.swicher_box.side-mode .username-panel {
+  transform: translate(0, -50%);
+  opacity: 1;
+  visibility: visible;
 }
