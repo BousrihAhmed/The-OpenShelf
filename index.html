@@ -123,15 +123,14 @@
           frameborder="1"
           name="switcher"
           id="switcher"></iframe>
-
-        <div class="username-panel" id="username_panel">
-          <h2>YOUR COLLECTION</h2>
-          <p>Enter your username to access your Collection.</p>
-
-          <input type="text" id="username" placeholder="Enter username..." />
-
-          <button onclick="loadGamesPage()">Search</button>
-        </div>
+        <form action="Php/load.php" method="get" target="switcher">
+          <div class="username-panel" id="username_panel">
+            <h2>YOUR COLLECTION</h2>
+            <p>Enter your username to access your Collection.</p>
+            <input type="text" id="username" placeholder="Enter username..." />
+            <input type="submit" value="Search" />
+          </div>
+        </form>
       </section>
       <footer color="white">Bousrih Ahmed - Rayen El ayfeya</footer>
     </div>

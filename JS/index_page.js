@@ -55,24 +55,3 @@ function showCollection() {
 
   box.classList.remove("side-mode");
 }
-
-function loadGamesPage() {
-  const iframe = document.getElementById("switcher");
-  const name = document.getElementById("username").value.trim();
-
-  if (!name) {
-    alert("Enter a username first.");
-    return;
-  }
-  try {
-    if (typeof iframe.contentWindow.loadCollection === "function") {
-      iframe.contentWindow.loadCollection(name);
-    } else {
-      alert("Pick a category (Games, Movies...) first.");
-    }
-  } catch (e) {
-    alert(
-      "Open this site through XAMPP (http://localhost/OpenShelf/), not as a file.",
-    );
-  }
-}
