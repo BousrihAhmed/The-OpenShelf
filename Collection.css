@@ -1,0 +1,190 @@
+:root {
+    --ink: #f4f4f4;
+    --muted: #b8b8b8;
+    --panel: rgba(20, 20, 24, 0.72);
+    --line: #4a4a52;
+    --accent: #f70c0c;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Edu VIC WA NT Beginner", cursive;
+}
+
+body {
+    margin: 0;
+    padding: 20px 24px 40px;
+    color: var(--ink);
+    background: rgba(0, 0, 0, 0.55);
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+#who,
+#msg {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+#msg.error {
+    color: #ff8585;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 80px;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+form input[id="f_cover"],
+form input[id="f_notes"] {
+    grid-column: span 3;
+}
+
+input,
+select {
+    padding: 9px 10px;
+    background: #1c1c20;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+    outline: 2px solid #ff813d;
+    outline-offset: 1px;
+}
+
+button {
+    padding: 9px 14px;
+    background: var(--accent);
+    color: black;
+    font-weight: bold;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #ff9a62;
+}
+
+form button {
+    grid-column: span 3;
+}
+
+.filters {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cover {
+    aspect-ratio: 2 / 3;
+    background: #26262c center / cover no-repeat;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    padding: 10px;
+    text-align: center;
+}
+
+.body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.body h3 {
+    margin: 0;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.meta {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.notes {
+    font-size: 15px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.row {
+    display: flex;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.row select {
+    flex: 1;
+    min-width: 0;
+    padding: 6px;
+    font-size: 14px;
+}
+
+.row button {
+    padding: 6px 10px;
+    font-size: 14px;
+    background: #3a3a42;
+    color: var(--ink);
+}
+
+.row button:hover {
+    background: #7a1c1c;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 18px;
+    padding: 24px 0;
+}
+
+@media (max-width: 520px) {
+    form {
+        grid-template-columns: 1fr 80px;
+    }
+
+    form input[id="f_title"],
+    form input[id="f_status"] {
+        grid-column: auto;
+    }
+}

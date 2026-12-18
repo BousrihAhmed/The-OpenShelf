@@ -5,13 +5,14 @@ var hover_sound1 = document.getElementById("hover_sound1");
 var sound_page = document.getElementById("container_audio");
 var hover_sound2 = document.getElementById("hover_sound2");
 var letter = document.getElementById("Name_hover");
-
+var switcher = document.getElementById("switcher");
 hover_sound1.volume = 0.5;
 background_music.volume = 0.5;
 
 window.addEventListener("load", loading());
 
 async function loading() {
+  switcher.src = "Home.html";
   await new Promise((resolve) => setTimeout(resolve, 500));
   loader.classList.add("finished");
 
@@ -41,14 +42,14 @@ function hover_sound_2() {
   hover_sound2.play();
 }
 
-function showGames(event) {
+function showGames() {
   const box = document.getElementById("switcher_box");
   const iframe = document.getElementById("switcher");
 
   box.classList.add("side-mode");
 }
 
-function showCollection(event) {
+function showCollection() {
   const box = document.getElementById("switcher_box");
   const iframe = document.getElementById("switcher");
 
@@ -57,10 +58,21 @@ function showCollection(event) {
 
 function loadGamesPage() {
   const iframe = document.getElementById("switcher");
+  const name = document.getElementById("username").value.trim();
 
-  if (typeof iframe.contentWindow.loadGames === "function") {
-    iframe.contentWindow.loadGames();
-  } else {
-    alert("The Games page is not ready yet.");
+  if (!name) {
+    alert("Enter a username first.");
+    return;
+  }
+  try {
+    if (typeof iframe.contentWindow.loadCollection === "function") {
+      iframe.contentWindow.loadCollection(name);
+    } else {
+      alert("Pick a category (Games, Movies...) first.");
+    }
+  } catch (e) {
+    alert(
+      "Open this site through XAMPP (http://localhost/OpenShelf/), not as a file.",
+    );
   }
 }
