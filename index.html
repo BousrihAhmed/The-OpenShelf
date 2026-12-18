@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The OpenShelf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Beginner:wght@400..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="/run/media/rillasso/CEAABE67AABE4C29/Users/ahmed/Desktop/school/Lycee/STI/Web stites with da boys/My own Project/Styles.css"
+    />
+    <link rel="stylesheet" href="Styles.css" />
+  </head>
+
+  <body>
+    <audio loop id="background_music">
+      <source src="Audio/please-calm-my-mind-125566.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="hover_sound1" loop>
+      <source src="Audio/RPG Text Speech Sound.wav" type="audio/mpeg" />
+    </audio>
+    <div id="Loading">
+      <div id="Loader">
+        <img src="Img\Loading.gif" />
+      </div>
+    </div>
+
+    <div class="container_audio" id="container_audio">
+      <div class="choose">
+        <div>
+          <h1 style="font-size: 30px">Welcome</h1>
+          <br />
+          <br />
+          <br />
+          <p style="font-size: 27px">
+            Welcome to "The Openshelf" where you can showcase your intrests in
+            all of sorts of categories
+            <b>gaming / comic books / Movies / Tv shows</b>
+          </p>
+        </div>
+        <div>
+          <h1>choose your experience</h1>
+          <br />
+          <div class="buttons">
+            <button class="hover-button" onclick="audio()">
+              <span class="button-content">
+                Audio
+                <svg
+                  class="arrow-icon"
+                  height="10px"
+                  width="10px"
+                  version="1.1"
+                  id="Layer_1"
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  viewBox="0 0 242.133 242.133"
+                  xml:space="preserve"
+                >
+                  <path
+                    id="XMLID_24_"
+                    d="M190.919,212.133h-69.853c-8.284,0-15,6.716-15,15s6.716,15,15,15h106.065c8.284,0,15-6.716,15-15V121.066
+    c0-8.284-6.716-15-15-15s-15,6.716-15,15v69.854L25.607,4.394c-5.858-5.858-15.356-5.858-21.213,0
+    c-5.858,5.858-5.858,15.356,0,21.213L190.919,212.133z"
+                  />
+                </svg>
+              </span>
+            </button>
+            <button onclick="no_audio()" class="Audio_underline">
+              No Audio
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <audio id="hover_sound2">
+      <source src="Audio/button-202966.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="Main">
+      <nav>
+        <ul>
+          <li>
+            <div
+              class="Title"
+              style="font-weight: bold"
+              onmouseover="hover_sound_2()"
+            >
+              <a href="Home.html" target="switcher">Collection</a>
+            </div>
+          </li>
+        </ul>
+
+        <ul>
+          <li onmouseover="hover_sound_2()">
+            <a href="Games.html" target="switcher">Games</a>
+          </li>
+          <li onmouseover="hover_sound_2()">
+            <a href="Movies.html">Movies</a>
+          </li>
+          <li onmouseover="hover_sound_2()">
+            <a href="Tv_Shows.html">Tv Shows</a>
+          </li>
+          <li onmouseover="hover_sound_2()">
+            <a href="Comic_Books.html">Comic Books</a>
+          </li>
+        </ul>
+      </nav>
+      <section class="swicher_box">
+        <iframe
+          src="Home.html"
+          frameborder="1"
+          name="switcher"
+          id="switcher"
+        ></iframe>
+      </section>
+      <footer color="white">Bousrih Ahmed - Rayen El ayfeya</footer>
+    </div>
+
+    <script src="JS/index_page.js"></script>
+    <script src="JS/mouse_Animation.js"></script>
+    <script
+      src="https://kit.fontawesome.com/adbc02cd1b.js"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

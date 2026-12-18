@@ -1,0 +1,391 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Edu VIC WA NT Beginner", cursive;
+  font-size: calc(30px * 0.67); /* Updated */
+}
+
+body,
+html {
+  overflow: hidden; /* This prevents the page from expanding */
+  height: 100%; /* Ensure full height coverage */
+  margin: 0;
+  padding: 0;
+}
+#Loading {
+  background-color: gray;
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: transform 1s;
+}
+
+#Loader {
+  width: calc(200px * 0.67); /* Updated */
+  height: calc(200px * 0.67); /* Updated */
+  position: fixed;
+}
+
+#Loading.finished {
+  transform: translateY(-100vh);
+}
+
+#Loader.finished {
+  transform: scale(0, 0);
+  transition: all 1s;
+}
+
+.choose {
+  width: calc(30% * 0.67); /* Updated */
+  height: calc(80vh * 0.67); /* Updated */
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 3% 20%;
+  margin-top: 5%;
+  box-shadow: 0px 0px 5px 1px black;
+}
+
+.choose button {
+  font-weight: bold;
+  z-index: 1;
+}
+
+.container_audio {
+  display: flex;
+  justify-content: center;
+  background: url(img/parallax-background-hb9fl02o6zsu6s1c.jpg); /*linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab)*/
+  background-size: 100% 100%;
+  height: 100vh;
+  width: 100%;
+  position: fixed;
+  /*animation: gradient 10s ease infinite;*/
+  transition:
+    opacity 1s ease-in-out,
+    transform 2s;
+}
+
+.container_audio.finished {
+  opacity: 0;
+  transform: translateX(-100vw);
+}
+
+.hover-button {
+  background: white;
+  padding: 10px 20px;
+  border-radius: 100px;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background-size: 100% 200%;
+  background-image: linear-gradient(to top, black 50%, white 50%);
+  border: none; /* Remove the border */
+}
+
+.hover-button:hover {
+  animation: backgroundShift 0.4s forwards ease;
+}
+
+@keyframes backgroundShift {
+  0% {
+    background-position: 0 0;
+  }
+  50% {
+  }
+  100% {
+    background-position: 0 -135px;
+  }
+}
+
+.Audio_underline {
+  color: black;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  position: relative;
+  cursor: pointer;
+}
+
+.Audio_underline::after {
+  position: absolute;
+  left: 40px;
+  bottom: -5px;
+  right: 40px;
+  opacity: 1;
+  content: "";
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  background: black;
+}
+
+.Audio_underline:hover::after {
+  transform: scaleX(1);
+  transition: transform 0.5s ease;
+}
+
+.button-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px; /* Initial spacing between text and image */
+  position: relative;
+  z-index: 1;
+  color: black; /* Initial text color */
+  transition: color 0.5s ease; /* Smooth transition for text color */
+}
+
+.arrow-icon {
+  fill: black; /* Initial fill color */
+  transition: fill 0.2s ease; /* Smooth transition for fill color */
+}
+
+.hover-button:hover .button-content {
+  animation:
+    textMoveDown 0.2s forwards ease,
+    textReappear 0.2s 0.2s forwards ease;
+}
+
+@keyframes textMoveDown {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+    gap: 10px;
+    color: black; /* Initial color */
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+    gap: 2px;
+    color: black; /* Still black before disappearing */
+  }
+}
+
+@keyframes textReappear {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+    gap: 1px;
+    color: white; /* Change to white when reappearing */
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    gap: 10px;
+    color: white; /* Keep white after reappearing */
+  }
+}
+
+.hover-button:hover .arrow-icon {
+  animation: iconColorChange 0.2s 0.2s forwards ease;
+}
+
+@keyframes iconColorChange {
+  0% {
+    fill: black; /* Initial fill color */
+  }
+  100% {
+    fill: white; /* Fill color changes to white */
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.Main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.Main nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: clamp(10px, 1.5vh, 20px) 5%;
+
+  background: radial-gradient(
+    circle,
+    rgba(38, 36, 49, 0.219) 24%,
+    rgb(65, 69, 73) 74%
+  );
+
+  box-shadow: 0 2px 5px rgba(49, 49, 49, 0.5);
+
+  flex-shrink: 0;
+}
+
+.Main nav ul {
+  display: flex;
+  list-style: none;
+  gap: clamp(15px, 3vw, 50px);
+}
+
+.Main nav ul li {
+  transition: transform 0.2s;
+}
+
+.Main nav ul li:hover {
+  transform: translateY(calc(-10px * 0.67)); /* Updated */
+  text-decoration: underline;
+}
+
+.Main nav ul li a {
+  font-weight: bold;
+  color: black;
+  text-decoration: none;
+}
+
+.Main main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(500px * 0.67); /* Updated */
+  padding: calc(100px * 0.67) calc(20vw * 0.67); /* Updated */
+  z-index: -1;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.dot {
+  height: auto;
+  width: auto;
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  perspective: 100px;
+}
+
+.dot-2 {
+  font-size: 5px;
+  height: auto;
+  width: auto;
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  box-shadow: 1px 1px 10px 5px white;
+  color: black;
+  border-radius: 50%;
+}
+
+@keyframes fall-1 {
+  0% {
+    transform: translate(0px, 0px) rotateX(45deg) rotateY(30deg) rotateZ(0deg)
+      scale(0.25);
+    opacity: 0;
+  }
+
+  5% {
+    transform: translate(10px, -10px) rotateX(45deg) rotateY(30deg)
+      rotateZ(0deg) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(25px, 200px) rotateX(180deg) rotateY(270deg)
+      rotateZ(90deg) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes fall-2 {
+  0% {
+    transform: translate(0px, 0px) rotateX(-20deg) rotateY(10deg) scale(0.25);
+    opacity: 0;
+  }
+
+  10% {
+    transform: translate(-10px, -5px) rotateX(-20deg) rotateY(10deg) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-10px, 160px) rotateX(-90deg) rotateY(45deg)
+      scale(0.25);
+    opacity: 0;
+  }
+}
+
+@keyframes fall-3 {
+  0% {
+    transform: translate(0px, 0px) rotateX(0deg) rotateY(45deg) scale(0.5);
+    opacity: 0;
+  }
+
+  15% {
+    transform: translate(7px, 5px) rotateX(0deg) rotateY(45deg) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(20px, 120px) rotateX(-180deg) rotateY(-90deg)
+      scale(0.5);
+    opacity: 0;
+  }
+}
+section {
+  background: url(img/Menu_Background.jpg);
+  background-size: 100% 100%;
+}
+.swicher_box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 10px 0;
+  z-index: -100;
+}
+
+#switcher {
+  width: min(90%, 1100px);
+  height: 100%;
+  min-width: 0;
+  border: 1px solid black;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+footer {
+  background-color: black;
+  color: white;
+  text-align: center;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 12px 16px;
+
+  flex-shrink: 0;
+}
