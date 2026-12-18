@@ -16,7 +16,7 @@
     <audio loop id="background_music">
       <source src="Audio/please-calm-my-mind-125566.mp3" type="audio/mpeg" />
     </audio>
-    <audio id="hover_sound1" loop>
+    <audio id="hover_sound1">
       <source src="Audio/RPG Text Speech Sound.wav" type="audio/mpeg" />
     </audio>
     <div id="Loading">
@@ -82,7 +82,7 @@
             <a
               href="Home.html"
               class="Title"
-              onclick="showCollection()"
+              onclick="showHome()"
               target="switcher"
               onmouseover="hover_sound_2()">
               Collection
@@ -97,17 +97,20 @@
             >
           </li>
           <li onmouseover="hover_sound_2()">
-            <a href="Movies.html" onclick="showGames()" target="switcher"
+            <a href="Movies.html" onclick="showMovies()" target="switcher"
               >Movies</a
             >
           </li>
           <li onmouseover="hover_sound_2()">
-            <a href="Tv_Shows.html" onclick="showGames()" target="switcher"
+            <a href="Tv_Shows.html" onclick="showTvShows()" target="switcher"
               >Tv Shows</a
             >
           </li>
           <li onmouseover="hover_sound_2()">
-            <a href="Comic_Books.html" onclick="showGames()" target="switcher"
+            <a
+              href="Comic_Books.html"
+              onclick="showComicBooks()"
+              target="switcher"
               >Comic Books</a
             >
           </li>
@@ -120,7 +123,7 @@
           frameborder="1"
           name="switcher"
           id="switcher"></iframe>
-        <form action="Games.php" method="get" target="switcher">
+        <form id="username_form" method="get" target="switcher">
           <div class="username-panel" id="username_panel">
             <h2>YOUR COLLECTION</h2>
             <p>Enter your username to access your Collection.</p>
