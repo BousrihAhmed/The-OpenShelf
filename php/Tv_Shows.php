@@ -28,9 +28,9 @@
         <form id="add_form" method="post">
             <input id="f_title" name="title" placeholder="Title" required />
             <select id="f_status" name="status">
-                <option value="Playing">Playing</option>
+                <option value="Watching">Watching</option>
                 <option value="Completed">Completed</option>
-                <option value="Wishlist">Wishlist</option>
+                <option value="Watch-later">Watch later</option>
             </select>
             <input id="f_rating" name="rating" type="number" min="0" max="10" value="0" title="Rating 0-10" />
             <input id="f_cover" name="cover" placeholder="Cover image link" />

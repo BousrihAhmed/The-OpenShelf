@@ -32,7 +32,7 @@ CREATE TABLE `collection` (
   `user_id` int(11) NOT NULL,
   `category` varchar(20) NOT NULL,
   `title` varchar(150) NOT NULL,
-  `status` varchar(30) DEFAULT 'Plan to play',
+  `status` varchar(30) NOT NULL,
   `rating` int(11) DEFAULT 0,
   `cover` varchar(500) DEFAULT NULL
 ) ;

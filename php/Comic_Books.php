@@ -13,11 +13,11 @@
 
 <body>
     <header>
-        <h1 id="heading">Comic Book Collection</h1>
+        <h1 id="heading">Comic Books Collection</h1>
         <p id="who">No shelf open yet.</p>
     </header>
     <?php
-    require 'php/connection.php';
+    require 'connection.php';
     ?>
 
     <p id="msg" role="status">
@@ -28,9 +28,9 @@
         <form id="add_form" method="post">
             <input id="f_title" name="title" placeholder="Title" required />
             <select id="f_status" name="status">
-                <option value="Playing">Playing</option>
+                <option value="Reading">Reading</option>
                 <option value="Completed">Completed</option>
-                <option value="Wishlist">Wishlist</option>
+                <option value="Read-later">Read later</option>
             </select>
             <input id="f_rating" name="rating" type="number" min="0" max="10" value="0" title="Rating 0-10" />
             <input id="f_cover" name="cover" placeholder="Cover image link" />
@@ -64,7 +64,7 @@
 
     if (isset($_POST["title"])) {
         $title = trim($_POST["title"]);
-        $category = "Comic_Books";
+        $category = "comics";
         $status = isset($_POST["status"]) ? trim($_POST["status"]) : "";
         $rating = isset($_POST["rating"]) ? (int)$_POST["rating"] : 0;
         $cover = isset($_POST["cover"]) ? trim($_POST["cover"]) : "";
@@ -78,8 +78,9 @@
         }
     }
 
+
     echo "<main id='grid'>";
-    $items_sql = "SELECT * FROM collection WHERE user_id = $user_id AND category = 'Comic_Books' ORDER BY category, id DESC";
+    $items_sql = "SELECT * FROM collection WHERE user_id = $user_id AND category = 'comics' ORDER BY category, id DESC";
     $items_result = mysqli_query($conn, $items_sql);
     if (mysqli_num_rows($items_result) > 0) {
         while ($item = mysqli_fetch_array($items_result)) {
@@ -95,7 +96,6 @@
     }
 
     ?>
-
     <script src="JS/collection.js"></script>
 </body>
 
