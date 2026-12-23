@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guide</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Beginner:wght@400..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="Guide.css" />
+    <script src="JS/guide.js" defer></script>
+    <script src="JS/mouse_Animation.js"></script>
+  </head>
+
+  <body>
+    <audio id="background_music" autoplay loop>
+      <source src="Audio/TBYF.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="hover_sound1">
+      <source src="Audio/RPG Text Speech Sound.wav" type="audio/mpeg" />
+    </audio>
+    <audio id="hover_sound2">
+      <source src="Audio/button-202966.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="Main">
+      <nav>
+        <ul>
+          <li onmouseover="hover_sound_2()">
+            <a href="index.html" class="Title">Collection</a>
+          </li>
+        </ul>
+
+        <ul>
+          <li onmouseover="hover_sound_2()">
+            <a href="php/Games.php"></a>
+          </li>
+          <li onmouseover="hover_sound_2()">
+            <a href="php/Movies.php"></a>
+          </li>
+          <li onmouseover="hover_sound_2()">
+            <a href="php/Tv_Shows.php"></a>
+          </li>
+          <li onmouseover="hover_sound_2()">
+            <a href="php/Comic_Books.php"></a>
+          </li>
+        </ul>
+
+        <ul>
+          <li onmouseover="hover_sound_2()">
+            <a href="Guide.html">Guide</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <main class="guide-container">
+      <h1>GUIDE</h1>
+      <h2>1. Introduction</h2>
+      <h3>What the Guide is for.</h3>
+      <p>
+        Welcome to The guide! Where you will understand how to navigate the
+        OpenShelf. This website allows users to create and organize personal
+        collections of their favorite games, movies, TV shows, and comic books.
+        Each collection is associated with your very own personal username,
+        allowing users to access their shelves and keep track of the items they
+        have added, or even check out different public libraries of other users.
+        You can explore, search, and add your favorite items to your personal
+        space.
+      </p>
+      <h2>2. Choosing a category</h2>
+      <h3>Games, Movies, TV Shows, Comic Books.</h3>
+      <p>
+        The OpenShelf offers four distinct categories: Games, Movies, TV Shows,
+        and Comic Books. You can navigate between them using the navigation bar
+        at the top of the website. Each category has its own collection page
+        where you can add and view items which may be concerned.
+      </p>
+      <h2>3. Searching for a collection</h2>
+      <h3>How usernames work.</h3>
+      <p>
+        To access a collection, enter a username in the panel on the right side
+        of the main menu. Then select the category you want to explore. This
+        allows you to identify and access the user's collection. If the username
+        does not already exist, a new user collection is automatically created.
+      </p>
+      <h2>4. Adding items</h2>
+      <h3>How to add something to a shelf.</h3>
+      <p>
+        Once you open a category of your choice, you can add an item using the
+        form provided on the collection page. Enter the item's title, select its
+        current status and rate it as you wish on the scale from 1 to 10. After
+        filling in the required information, click the "Add to shelf" button.
+        The item will then appear in your collection.
+      </p>
+      <h2>5. Managing your collection</h2>
+      <h3>How to return to your collection.</h3>
+      <p>
+        Your collection displays the items you have added, along with their
+        titles, cover images, current statuses, and ratings. You can navigate
+        between Games, Movies, TV Shows, and Comic Books using the navigation
+        bar to view and organize different types of media. Your collections are
+        stored in the website's database, allowing you to access them again
+        using your chosen username(s).
+      </p>
+    </main>
+  </body>
+</html>
